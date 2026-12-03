@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>עומרי · ליווי כושר ותזונה אונליין</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="מסה בלי בטן, וחיטוב בלי לאבד כוח. ליווי אונליין לגברים שמתאמנים קבוע ולא רואים את זה במראה.">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+@font-face{font-family:Heebo;src:url({{F:h4}}) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Heebo;src:url({{F:h7}}) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Heebo;src:url({{F:l4}}) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-00FF}
+@font-face{font-family:Heebo;src:url({{F:l7}}) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0000-00FF}
+@font-face{font-family:Kar;src:url({{F:kar}}) format('woff2');font-display:swap}
+@font-face{font-family:Kar;src:url({{F:karl}}) format('woff2');font-display:swap;unicode-range:U+0000-00FF}
+*{box-sizing:border-box;margin:0}
+:root{--bg:#0b0909;--ink:#f4efe9;--mute:#b9aea6;--soft:#cfc6bf;--red:#c8321e;
+ --light:#ebe7e1;--dink:#0b0909;--gray:#6b645d;--line:#a39b91;--amb:#e8a33d;
+ --h1:clamp(60px,16vw,96px);--h2:clamp(48px,13.5vw,88px);--tx:clamp(17px,4.6vw,19px);
+ --s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;--s6:96px}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{font-family:Heebo,sans-serif;font-size:var(--tx);line-height:1.65;color:var(--ink);background:var(--bg)}
+.hl{background:linear-gradient(transparent 58%,var(--red) 58%,var(--red) 92%,transparent 92%);padding:0 .04em}
+
+/* ===== 1. פתיחה (כיוון A): הריל של עומרי על כל המסך, הטקסט בתחתית ===== */
+.hero{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--s3) var(--s4)}
+.hero video,.hero .po{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,9,9,.25) 0,rgba(11,9,9,0) 14%,rgba(11,9,9,0) 32%,rgba(11,9,9,.8) 60%,var(--bg) 84%)}
+.hero>:not(video):not(.po){position:relative;z-index:2}
+.mark{position:absolute!important;top:var(--s3);right:var(--s3);font-size:15px;line-height:1.3}
+.mark b{display:block;font:400 30px/1 Kar;letter-spacing:.01em}
+.demo{position:absolute!important;top:var(--s3);left:var(--s3);font-size:12px;line-height:1.3;color:#d9d0c9;background:rgba(11,9,9,.55);padding:4px 10px;border-radius:99px}
+h1{font:400 var(--h1)/.95 Kar;letter-spacing:-.01em}
+h1 .g{display:block;font-size:.68em;line-height:1;color:var(--mute);margin-top:.08em}
+.hero .lead{margin-top:var(--s3);color:var(--soft);max-width:30ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;height:60px;padding:0 34px;margin-top:var(--s4);background:var(--red);color:#fff;font:700 18px Heebo,sans-serif;text-decoration:none;border-radius:4px;box-shadow:0 8px 20px rgba(0,0,0,.3);transition:transform .15s}
+.btn:active{transform:translateY(1px)}
+.vtag{position:absolute!important;left:var(--s3);bottom:calc(var(--s4) + 18px);font-size:12px;color:#a59b93}
+@media(min-width:900px){
+ .hero{justify-content:center;padding:0 8vw}
+ .hero video,.hero .po{left:0;right:auto;width:calc(100vh*9/16);max-width:46vw}
+ .hero::after{background:linear-gradient(90deg,rgba(11,9,9,0) 0,rgba(11,9,9,0) calc(min(100vh*9/16,46vw) - 160px),var(--bg) min(100vh*9/16,46vw))}
+ .hero>.copy{max-width:560px}
+ .vtag{bottom:var(--s3)}
+}
+
+/* ===== 2. ה-VSL: גלילה מגדילה אותו למסך מלא (כמו הריל של נדב) ===== */
+.scene{position:relative;height:290vh;height:290svh}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.sc{position:absolute;z-index:2;top:var(--s5);left:0;right:0;padding:0 var(--s3);max-width:1120px;margin-inline:auto;will-change:transform,opacity}
+h2{font:400 var(--h2)/1.02 Kar;letter-spacing:-.01em}
+h2 .g{display:block;font-size:.68em;line-height:1.05;color:var(--mute);margin-top:.06em}
+.sc .lead{margin-top:var(--s2);color:var(--soft);max-width:34ch}
+.rf{position:absolute;z-index:3;top:0;left:50%;width:min(100vw,calc(100vh*9/16));width:min(100vw,calc(100svh*9/16));height:calc(min(100vw,calc(100vh*9/16))*16/9);height:calc(min(100vw,calc(100svh*9/16))*16/9);margin-left:calc(min(100vw,calc(100vh*9/16))/-2);margin-left:calc(min(100vw,calc(100svh*9/16))/-2);transform-origin:50% 0;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6);will-change:transform}
+.rf video,.rf .po{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;z-index:4;bottom:var(--s2);left:var(--s2);font-size:11px;line-height:1;padding:4px 8px;border-radius:99px;background:rgba(0,0,0,.45);color:#d9d0c9}
+/* כפתור סאונד: אדום כי לוחצים עליו, מהבהב עד שלוחצים */
+.sb{position:absolute;z-index:5;top:16px;right:16px;display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 20px;border-radius:99px;border:0;cursor:pointer;font:700 17px Heebo,sans-serif;color:#fff;background:var(--red);box-shadow:0 10px 30px rgba(200,50,30,.45);opacity:0;pointer-events:none;transition:opacity .3s;white-space:nowrap}
+.sb.show{opacity:1;pointer-events:auto}
+.sb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sb .w{display:none}.sb.on .w{display:inline}.sb.on .x{display:none}
+.sb.on{background:rgba(0,0,0,.55);box-shadow:none;width:48px;padding:0;justify-content:center}.sb.on span{display:none}
+.sb:not(.on).show{animation:sbP 2.4s ease-in-out infinite}
+@keyframes sbP{50%{box-shadow:0 10px 30px rgba(200,50,30,.45),0 0 0 8px rgba(200,50,30,.2)}}
+.rm .scene{height:auto}.rm .pin{position:relative;height:auto;padding:var(--s6) 0}.rm .sc{position:relative;top:0}.rm .rf{position:relative;margin-top:var(--s4);height:auto;aspect-ratio:9/16}
+
+/* ===== 3. לפני ואחרי: שורה של 3 מסגרות ===== */
+.wall{background:var(--light);color:var(--dink);padding:var(--s6) 0}
+.wall .in{max-width:1120px;margin:0 auto;padding:0 20px}
+.wall h2 .g{color:var(--gray)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:var(--s4)}
+.t{position:relative;aspect-ratio:1/1;border-radius:10px;border:2px dashed var(--line);display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.t::after{content:"";position:absolute;top:8%;bottom:8%;left:50%;border-left:2px dashed var(--line)}
+.t i{font-style:normal;font-size:11px;font-weight:700;color:var(--gray);padding:6px 7px}
+.t .c{position:absolute;left:6%;right:6%;bottom:6%;background:#fff;border-radius:7px;padding:4px 6px;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:1;text-align:center;line-height:1.15}
+.t .c b{display:block;font:400 clamp(20px,6vw,34px)/1 Kar}
+.t .c b bdi{margin-inline-end:.12em}
+.t .c span{font-size:clamp(10px,2.8vw,13px);color:var(--gray)}
+.ex{margin-top:var(--s1);font-size:14px;color:var(--gray)}
+.npw{margin-top:var(--s4);padding:var(--s2) var(--s3);border-radius:14px;background:#f6e6cc;border:1px solid var(--amb);color:#3a2a12;font-size:15px;line-height:1.55;max-width:520px}
+@media(min-width:900px){.grid{gap:10px}.t i{font-size:13px;padding:8px 10px}}
+
+/* ===== שכבת Next Point: הערות "למה זה כאן" (כמו בנדב) ===== */
+.npn{display:flex;gap:12px;align-items:flex-start;max-width:560px;padding:var(--s2) var(--s3);border-radius:14px;background:rgba(232,163,61,.08);border:1px solid rgba(232,163,61,.35);font-size:15px;line-height:1.55;color:#e8dccb}
+.npn .d{flex:none;width:44px;margin-top:6px}
+.npn b{color:var(--amb)}.npn .npl{color:var(--amb);font-weight:700;white-space:nowrap;text-decoration:none}
+.npn.lt{background:#f6e6cc;border-color:var(--amb);color:#3a2a12}.npn.lt b,.npn.lt .npl{color:#8a5a12}
+.npgap{padding:var(--s4) var(--s3) 0;max-width:1120px;margin:0 auto}
+
+/* ===== 4. מה המתאמנים כותבים לי (הודעות לדוגמה, בקוד של נדב) ===== */
+.after{padding:var(--s6) var(--s3);max-width:1120px;margin:0 auto}
+.after h2 .g{font:400 clamp(18px,4.8vw,21px)/1.6 Heebo,sans-serif;color:var(--soft);margin-top:var(--s2);letter-spacing:0}
+.wave{position:relative;margin:var(--s5) 0;display:grid;gap:var(--s3)}
+.msg{position:relative;width:min(86%,330px);background:#efeae2;color:#111b21;border-radius:16px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.5);transform:rotate(var(--r,0deg));margin:0}
+.msg:nth-child(odd){justify-self:start;--r:-1.6deg}.msg:nth-child(even){justify-self:end;--r:1.4deg}
+.msg header{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#008069;color:#fff}
+.msg header .bk{font-size:20px;line-height:1;opacity:.9}
+.msg header i{width:32px;height:32px;border-radius:50%;background:#dfe5e7;display:grid;place-items:center;font:700 14px Heebo;font-style:normal;color:#54656f}
+.msg header div{display:flex;flex-direction:column;line-height:1.2}
+.msg header b{font-size:15px;direction:ltr;unicode-bidi:isolate;text-align:right}.msg header b.nm{direction:rtl}
+.msg header small{font-size:11px;opacity:.85}
+.chat{padding:12px 12px 14px;background:#efeae2 radial-gradient(rgba(0,0,0,.035) 1px,transparent 1.5px) 0 0/14px 14px}
+.day{display:block;width:fit-content;margin:0 auto 10px;font-size:11px;background:#fff;color:#54656f;border-radius:7px;padding:3px 9px;box-shadow:0 1px .5px rgba(11,20,26,.13)}
+.bub{position:relative;background:#fff;border-radius:0 8px 8px 8px;padding:7px 10px 6px;font-size:15.5px;line-height:1.42;width:fit-content;max-width:88%;box-shadow:0 1px .5px rgba(11,20,26,.13)}
+.bub+.bub{margin-top:4px;border-radius:8px}
+.bub time{display:block;text-align:left;font-size:11px;color:#667781;margin-top:1px}
+.msg figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:#f7f3ec;font-size:13px;color:#54656f;border-top:1px solid #e2dccf}
+.msg em{font-style:normal;font-size:11px;padding:2px 7px;border:1px solid #b9b0a2;border-radius:99px;white-space:nowrap}
+.js .msg{opacity:0;transform:translateY(30px) rotate(var(--r));transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.js .msg.in{opacity:1;transform:rotate(var(--r))}
+@media (min-width:900px){.wave{grid-template-columns:repeat(2,1fr);gap:var(--s4) var(--s5)}.msg:nth-child(even){margin-top:var(--s5)}}
+@media (prefers-reduced-motion:reduce){.js .msg{opacity:1;transform:rotate(var(--r));transition:none}}
+
+/* ===== 4ב. עומרי: מכתב קצר עם תמונה ===== */
+.me{position:relative;background:var(--bg)}
+.me figure{position:relative;margin:0;aspect-ratio:4/5;max-height:80vh;max-height:80svh;overflow:hidden}
+.me figure img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.me figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,9,9,0) 55%,var(--bg) 100%)}
+.me figcaption{position:absolute;z-index:2;top:var(--s2);left:var(--s2);font-size:11px;line-height:1;padding:4px 8px;border-radius:99px;background:rgba(0,0,0,.45);color:#d9d0c9}
+.me .lt{position:relative;margin-top:calc(-1 * var(--s5));padding:0 var(--s3) var(--s6);max-width:620px}
+.me .big{font:400 clamp(44px,12vw,72px)/1 Kar;letter-spacing:-.01em}
+.me .lt p{margin-top:var(--s3);color:var(--soft)}
+.me .lt p+p{margin-top:var(--s2)}
+.me .sig{margin-top:var(--s4);font:400 40px/1 Kar;color:var(--ink)}
+.me .npn{margin-top:var(--s5)}
+@media(min-width:900px){
+ .me{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;max-width:1240px;margin:0 auto;padding:var(--s6) var(--s4);gap:var(--s6)}
+ .me figure{max-height:none;border-radius:12px}.me figure::after{display:none}
+ .me .lt{margin-top:0;padding:0}
+}
+
+/* ===== 5. הליווי: מסלול אחד ברור + איך זה עובד (בלי מחיר, כמו רוב המאמנים בישראל) ===== */
+.offer{background:var(--light);color:var(--dink);padding:var(--s6) 0}
+.offer .in{max-width:1120px;margin:0 auto;padding:0 20px}
+.offer h2 .g{color:var(--gray)}
+.card{margin-top:var(--s5);background:#fff;border-radius:16px;padding:var(--s4) var(--s3);box-shadow:0 18px 40px rgba(11,9,9,.08)}
+.card h3{font:400 clamp(34px,9vw,52px)/1 Kar}
+.card .sub{margin-top:var(--s1);color:var(--gray)}
+.inc{list-style:none;padding:0;margin-top:var(--s4);display:grid;gap:var(--s2)}
+.inc li{padding-inline-start:var(--s3);position:relative;line-height:1.5}
+.inc li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:10px;height:3px;background:var(--dink)}
+.inc b{display:block}
+.inc span{color:var(--gray);font-size:16px}
+.fit{display:grid;gap:var(--s3);margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid #e2ddd6}
+.fit h4{font-size:16px;font-weight:700}
+.fit p{color:var(--gray);font-size:16px;line-height:1.55;margin-top:4px}
+.offer .btn{margin-top:var(--s4)}
+.steps{margin-top:var(--s6)}
+.steps h3{font:400 clamp(30px,8vw,44px)/1.05 Kar}
+.steps ol{list-style:none;padding:0;margin-top:var(--s4);display:grid;gap:var(--s3);border-inline-start:2px solid #d3ccc3;padding-inline-start:var(--s3)}
+.steps li b{display:block;font-size:19px}
+.steps li span{color:var(--gray);font-size:16px}
+.offer .npn{margin-top:var(--s5)}
+@media(min-width:900px){
+ .offer .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:var(--s6);align-items:start}
+ .offer .hd{grid-column:1/-1}
+ .card{margin-top:var(--s5)}.steps{margin-top:var(--s5)}
+ .card .fit{grid-template-columns:1fr 1fr}
+}
+
+/* ===== 6. השאלון: 2 שאלות, שורה אישית, והודעה לעומרי כבר כתובה (הקוד של נדב) ===== */
+.ch{background:var(--bg);padding:var(--s6) var(--s3)}
+.ch .in{max-width:1120px;margin:0 auto}
+.q{margin-top:var(--s4)}
+.q>b{display:block;font:400 30px/1.1 Kar}
+.ops{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s2)}
+.fc{height:48px;padding:0 20px;border-radius:99px;border:1px solid #3a3330;background:#1a1615;color:var(--ink);font:700 16px Heebo,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.fc[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.fc:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.me2{margin-top:var(--s4);max-width:520px;font:400 clamp(26px,7vw,34px)/1.15 Kar;color:var(--ink);min-height:1.2em}
+.me2:empty{display:none}
+.pv{margin-top:var(--s4);border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.5);max-width:520px}
+.pv header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#008069;color:#fff}
+.pv header img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 25%}
+.pv header b{font-size:15px}.pv header small{display:block;font-size:11px;opacity:.85}
+.pv .chat{display:flex;flex-direction:column;align-items:flex-end;min-height:110px}
+.pv .out{background:#d9fdd3;color:#111b21;border-radius:8px 0 8px 8px;padding:8px 12px 6px;font-size:16px;line-height:1.45;max-width:90%;box-shadow:0 1px .5px rgba(11,20,26,.13)}
+.pv .out time{display:block;text-align:left;font-size:11px;color:#667781}
+.ch .btn{display:flex;max-width:520px;width:100%}
+.ch .small{margin-top:var(--s2);font-size:14px;color:var(--mute);max-width:520px}
+.ch .npn{margin-top:var(--s5)}
+/* חלון חד-פעמי של Next Point */
+.dlg{position:fixed;inset:0;z-index:20;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55)}
+.dlg.open{display:flex}
+.dlg>div{width:100%;max-width:480px;background:#1b1209;color:#f2ede3;border-top:2px solid var(--amb);border-radius:20px 20px 0 0;padding:var(--s4) var(--s3) var(--s3)}
+.dlg p{font-size:19px;line-height:1.55}
+.lgp{display:flex;align-items:center;gap:10px;font:700 14px Heebo;color:var(--amb);margin-bottom:var(--s2)}
+.lgp .d{width:44px}
+.dlg a{display:flex;align-items:center;justify-content:center;height:56px;margin-top:var(--s3);border-radius:14px;background:var(--amb);color:#1b1209;font-weight:700;text-decoration:none}
+.dlg button{display:block;margin:var(--s2) auto 0;background:none;border:0;font:400 16px Heebo;color:#cdbfa9;cursor:pointer}
+
+/* ===== 7. הסיום של Next Point (כמו בנדב) ===== */
+.np{background:#0d0d0d;color:#f2f2ee;padding:var(--s6) var(--s3) calc(var(--s6) + 40px);border-top:1px solid #1f1c1a}
+.np .in{max-width:760px;margin:0 auto}
+.np .lg{display:flex;align-items:center;gap:10px;font:700 15px Heebo;letter-spacing:.02em;color:#c8f03c}
+.np .lg svg{width:46px;height:12px}
+.np .k{margin-top:var(--s4);font:700 22px Heebo;color:#9a9a92}
+.np h2{margin-top:var(--s1);color:#fff;font-size:clamp(48px,13vw,80px)}
+.np h2 .g{color:#c8f03c;font-size:.62em;margin-top:var(--s2)}
+.np .lead{margin-top:var(--s3);font-size:19px;line-height:1.6;color:#cfcfc8}
+.np .lead b{color:#fff}
+.np .go{display:flex;align-items:center;justify-content:center;gap:10px;height:62px;margin-top:var(--s4);border-radius:14px;background:#c8f03c;color:#0d0d0d;font:700 19px Heebo;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.np .go svg{width:22px;height:22px}
+.np ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);margin-top:var(--s3);font-size:14px;color:#9a9a92}
+.np li::before{content:"";display:inline-block;width:8px;height:2px;background:#c8f03c;vertical-align:.3em;margin-inline-end:6px}
+.np .fine{margin-top:var(--s5);padding-top:var(--s3);border-top:1px solid #262626;font-size:13px;color:#77776f}
+/* פס Next Point קבוע בתחתית */
+.fl{position:fixed;z-index:10;left:var(--s2);right:var(--s2);bottom:var(--s2);max-width:520px;margin-inline:auto;transform:translateY(130%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.fl.show{transform:none}
+.fl.show.hide{transform:translateY(130%)}
+.npb{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 12px 10px 10px;border-radius:16px;background:rgba(27,18,9,.96);border:1px solid rgba(232,163,61,.45);color:#fff;text-decoration:none;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+.npb .d{flex:none;width:40px}
+.npb .npt{display:flex;flex-direction:column;line-height:1.25;flex:1;min-width:0}
+.npb .npt b{font-size:15px}.npb .npt small{font-size:12px;color:#cdbfa9}
+.npb .c{flex:none;display:flex;align-items:center;height:44px;padding:0 14px;border-radius:12px;background:var(--amb);color:#1b1209;font:700 15px Heebo}
+@media (prefers-reduced-motion:reduce){.fl{transition:none}}
+
+/* ===== מקום שמור לחלקים הבאים ===== */
+.next{padding:var(--s6) var(--s3);text-align:center;color:var(--mute)}
+.next h2{font-size:clamp(30px,8vw,52px);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.sb:not(.on).show{animation:none}}
+</style>
+</head>
+<body>
+<section class="hero" id="top">
+ <img class="po" src="{{M:hpo.webp}}" alt="">
+ <video id="hv" autoplay muted loop playsinline preload="auto" poster="{{M:hpo.webp}}" aria-hidden="true"><source src="{{M:reel.mp4}}" type="video/mp4"></video>
+ <div class="mark"><b>עומרי</b>ליווי כושר ותזונה אונליין</div>
+ <span class="demo" id="demo">אתר לדוגמה למאמני כושר · Next Point</span>
+ <div class="copy">
+  <h1><span class="hl">מסה בלי בטן,</span><span class="g">וחיטוב בלי לאבד כוח</span></h1>
+  <p class="lead">ליווי אונליין לגברים שמתאמנים קבוע ולא רואים את זה במראה</p>
+  <a class="btn" href="#check">בדיקת התאמה</a>
+ </div>
+ <span class="vtag">וידאו להמחשה</span>
+</section>
+
+<section class="scene" id="vsl" aria-labelledby="vsl-t">
+ <div class="pin">
+  <div class="sc" id="sc">
+   <h2 id="vsl-t"><span class="hl">איך זה התחיל</span><span class="g">ולמה זה עובד</span></h2>
+   <p class="lead">3 שנים של אימונים בלי שינוי במראה, ומה השתנה כשהייתה תוכנית אחת.</p>
+  </div>
+  <div class="rf" id="rf">
+   <img class="po" src="{{M:poster.jpg}}" alt="">
+   <video id="v" muted loop playsinline preload="auto" poster="{{M:poster.jpg}}" aria-label="סרטון של עומרי מתאמן, עם כתוביות: 3 שנים של אימונים בלי שינוי, ואיך תוכנית אחת עם מעקב שבועי שינתה את זה. מוזיקה בלי דיבור"><source src="{{M:vsl.mp4}}" type="video/mp4"></video>
+   <span class="tag">וידאו להמחשה</span>
+   <button class="sb" id="m" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="m16 9 5 6m0-6-5 6"/></svg><span>הפעל סאונד</span></button>
+  </div>
+ </div>
+</section>
+
+<div class="npgap"><aside class="npn"><svg class="d" viewBox="0 0 60 16" aria-hidden="true"><rect x="8" y="6.3" width="44" height="3.4" fill="#f2ede3"/><circle cx="8" cy="8" r="7" fill="#f2ede3"/><circle cx="52" cy="8" r="7" fill="#e8a33d"/></svg><p><b>למה זה כאן:</b> מתאמן קונה מאמן, לא תוכנית. ה-VSL עונה לו על "למה דווקא אתה" עוד לפני שקרא מילה. <a class="npl" href="#np">רוצה כזה? ←</a></p></aside></div>
+
+<section class="wall" id="results" aria-labelledby="res-t"><div class="in">
+ <h2 id="res-t">התוצאות של המתאמנים<span class="g">לפני ואחרי, צמודים</span></h2>
+ <div class="grid">
+  <div class="t" role="img" aria-label="מסגרת לתמונות לפני ואחרי, לדוגמה: ירידה של 9 ק״ג ב-12 שבועות"><i>לפני</i><i>אחרי</i><div class="c"><b><bdi dir="ltr">-9</bdi> ק״ג</b><span>12 שבועות · חיטוב</span></div></div>
+  <div class="t" role="img" aria-label="מסגרת לתמונות לפני ואחרי, לדוגמה: עלייה של 5 ק״ג ב-20 שבועות"><i>לפני</i><i>אחרי</i><div class="c"><b><bdi dir="ltr">+5</bdi> ק״ג</b><span>20 שבועות · מסה</span></div></div>
+  <div class="t" role="img" aria-label="מסגרת לתמונות לפני ואחרי, לדוגמה: ירידה של 7 ק״ג ב-10 שבועות"><i>לפני</i><i>אחרי</i><div class="c"><b><bdi dir="ltr">-7</bdi> ק״ג</b><span>10 שבועות · חיטוב</span></div></div>
+ </div>
+ <p class="ex">המספרים לדוגמה</p>
+ <aside class="npn lt" style="margin-top:var(--s4)"><svg class="d" viewBox="0 0 60 16" aria-hidden="true"><rect x="8" y="6.3" width="44" height="3.4" fill="#c9b79a"/><circle cx="8" cy="8" r="7" fill="#c9b79a"/><circle cx="52" cy="8" r="7" fill="#e8a33d"/></svg><p><b>למה זה כאן:</b> מתאמן קונה את התמונה של ה"אחרי". כאן ייכנסו התוצאות של המתאמנים שלך, לפני ואחרי צמודים. <a class="npl" href="#np">רוצה כזה? ←</a></p></aside>
+</div></section>
+
+<section class="after" id="love" aria-labelledby="lv-t">
+ <h2 id="lv-t">מה המתאמנים כותבים לי<span class="g">הודעות מהוואטסאפ, אחרי כמה שבועות בליווי.</span></h2>
+ <div class="wave">
+  <figure class="msg"><header><span class="bk">→</span><i>י</i><div><b class="nm">יואב ש.</b><small>מקוון</small></div></header><div class="chat"><span class="day">היום</span><p class="bub">אחי אני לא מאמין. נכנסתי לג׳ינס מלפני 3 שנים 😭</p><p class="bub"><bdi dir="ltr">-9</bdi> ק״ג ב-12 שבועות, ואני חזק יותר מאי פעם. תודה שלא ויתרת עליי<time>21:47</time></p></div><figcaption><span><b>מתאמן</b> · חיטוב · 12 שבועות</span><em>לדוגמה</em></figcaption></figure>
+  <figure class="msg"><header><span class="bk">→</span><i>א</i><div><b class="nm">אלון</b><small>מקוון</small></div></header><div class="chat"><span class="day">היום</span><p class="bub">אשתי שאלה אותי אתמול מה עשיתי שונה</p><p class="bub">עליתי 5 ק״ג והבטן לא זזה. פעם ראשונה שאני אוהב את מה שאני רואה במראה<time>08:12</time></p></div><figcaption><span><b>מתאמן</b> · מסה · 20 שבועות</span><em>לדוגמה</em></figcaption></figure>
+  <figure class="msg"><header><span class="bk">→</span><i>ד</i><div><b class="nm">דניאל ר.</b><small>מקוון</small></div></header><div class="chat"><span class="day">היום</span><p class="bub">רציתי להגיד תודה, ולא רק על התוכנית</p><p class="bub">כל שבוע שבדקת איתי איך היה, הרגשתי שמישהו באמת איתי בזה. זה מה שעשה את ההבדל<time>23:05</time></p></div><figcaption><span><b>מתאמן</b> · ליווי · 6 חודשים</span><em>לדוגמה</em></figcaption></figure>
+  <figure class="msg"><header><span class="bk">→</span><i>נ</i><div><b class="nm">נתנאל</b><small>מקוון</small></div></header><div class="chat"><span class="day">היום</span><p class="bub">עברתי היום 100 ק״ג בסקוואט!!</p><p class="bub">לפני 4 חודשים לא הרמתי 60. מת עליך<time>19:30</time></p></div><figcaption><span><b>מתאמן</b> · מסה · 4 חודשים</span><em>לדוגמה</em></figcaption></figure>
+ </div>
+ <aside class="npn"><svg class="d" viewBox="0 0 60 16" aria-hidden="true"><rect x="8" y="6.3" width="44" height="3.4" fill="#f2ede3"/><circle cx="8" cy="8" r="7" fill="#f2ede3"/><circle cx="52" cy="8" r="7" fill="#e8a33d"/></svg><p><b>למה זה כאן:</b> הודעה של מתאמן מרוצה משכנעת יותר מכל ביקורת עם כוכבים. באתר שלך: צילומי מסך אמיתיים מהוואטסאפ שלך, באישור המתאמנים. <a class="npl" href="#np">רוצה כזה? ←</a></p></aside>
+</section>
+
+<section class="me" id="omri" aria-labelledby="me-t">
+ <figure><img src="{{M:omri.webp}}" alt="עומרי בחדר הכושר, באור אדום" loading="lazy"><figcaption>תמונה להמחשה</figcaption></figure>
+ <div class="lt">
+  <h2 id="me-t" class="big">הייתי בדיוק <span class="hl">במקום שלך.</span></h2>
+  <p>3 שנים הגעתי לחדר כושר כמעט כל יום, ועמדתי מול המראה בלי לראות שינוי. הייתי בטוח שהבעיה בי.</p>
+  <p>מה שהיה חסר לי זה לא עוד מוטיבציה. זה מישהו שיגיד לי מה לעשות, ויבדוק איתי כל שבוע שזה עובד.</p>
+  <p>אז ככה אני עובד היום: כל מתאמן אצלי מקבל את מה שאני הייתי צריך אז. אני עונה לו כמו שהייתי רוצה שיענו לי, ולא מוותר עליו גם בשבוע שהוא רוצה לוותר על עצמו.</p>
+  <p class="sig">עומרי</p>
+  <aside class="npn"><svg class="d" viewBox="0 0 60 16" aria-hidden="true"><rect x="8" y="6.3" width="44" height="3.4" fill="#f2ede3"/><circle cx="8" cy="8" r="7" fill="#f2ede3"/><circle cx="52" cy="8" r="7" fill="#e8a33d"/></svg><p><b>למה זה כאן:</b> אחרי ההוכחות, המתאמן רוצה לדעת מי האדם שיעבוד איתו. כמה משפטים בקול שלך עושים את זה טוב יותר מרשימת תעודות. <a class="npl" href="#np">רוצה כזה? ←</a></p></aside>
+ </div>
+</section>
+
+<section class="offer" id="offer" aria-labelledby="of-t"><div class="in">
+ <div class="hd"><h2 id="of-t">הליווי<span class="g">מסלול אחד, לפי המטרה שלך</span></h2></div>
+ <div>
+  <article class="card">
+   <h3>ליווי אישי ל-90 יום</h3>
+   <p class="sub">מסה או חיטוב. התוכנית נבנית אחרי שיחת התאמה, לא מתבנית.</p>
+   <ul class="inc">
+    <li><b>תוכנית אימונים לפי המטרה</b><span>לחדר כושר או לבית, לפי כמה פעמים בשבוע אתה באמת מגיע</span></li>
+    <li><b>תזונה גמישה</b><span>בלי דיאטה של חסה. מה לאכול, כמה, ואיך להסתדר באירוע</span></li>
+    <li><b>צ׳ק-אין כל שבוע</b><span>משקל, תמונות ותחושה. התוכנית משתנה לפי מה שקורה בפועל</span></li>
+    <li><b>וואטסאפ ישיר אליי</b><span>שאלה באמצע אימון? שולחים ומקבלים תשובה</span></li>
+   </ul>
+   <div class="fit">
+    <div><h4>מתאים לך אם</h4><p>אתה מתאמן או מוכן להתאמן לפחות 3 פעמים בשבוע, ורוצה שמישהו יגיד לך מה לעשות ויבדוק שזה עובד.</p></div>
+    <div><h4>לא מתאים אם</h4><p>אתה מחפש תוצאה תוך שבועיים, או רק תוכנית להוריד בלי שמישהו יעקוב.</p></div>
+   </div>
+   <a class="btn" href="#check">בדיקת התאמה</a>
+  </article>
+ </div>
+ <div class="steps">
+  <h3>איך מתחילים</h3>
+  <ol>
+   <li><b>שאלון של 2 שאלות</b><span>מה המטרה וכמה זמן אתה מתאמן. לוקח 20 שניות</span></li>
+   <li><b>שיחת התאמה קצרה</b><span>15 דקות בטלפון. אם זה לא מתאים, אגיד לך</span></li>
+   <li><b>תוכנית תוך 48 שעות</b><span>אימונים ותזונה, בנויים בשבילך</span></li>
+   <li><b>צ׳ק-אין כל שבוע, 12 שבועות</b><span>עד שרואים את זה במראה</span></li>
+  </ol>
+  <aside class="npn lt"><svg class="d" viewBox="0 0 60 16" aria-hidden="true"><rect x="8" y="6.3" width="44" height="3.4" fill="#c9b79a"/><circle cx="8" cy="8" r="7" fill="#c9b79a"/><circle cx="52" cy="8" r="7" fill="#e8a33d"/></svg><p><b>למה זה כאן:</b> רוב אתרי המאמנים שבדקתי לא כותבים מחיר. המתאמן רואה בדיוק מה הוא מקבל ולמי זה מתאים, ועובר לשאלון. <a class="npl" href="#np">רוצה כזה? ←</a></p></aside>
+ </div>
+</div></section>
+
+<section class="ch" id="check" aria-labelledby="ch-t">
+ <div class="in" data-fb>
+  <h2 id="ch-t">בדיקת התאמה<span class="g">2 שאלות, וההודעה לעומרי כבר כתובה.</span></h2>
+  <div class="q"><b>מה המטרה?</b><div class="ops">
+   <button class="fc" type="button" data-q="g" data-t="מסה" aria-pressed="false">מסה</button>
+   <button class="fc" type="button" data-q="g" data-t="חיטוב" aria-pressed="false">חיטוב</button>
+   <button class="fc" type="button" data-q="g" data-t="לא בטוח" aria-pressed="false">לא בטוח</button>
+  </div></div>
+  <div class="q"><b>כמה זמן אתה מתאמן?</b><div class="ops">
+   <button class="fc" type="button" data-q="y" data-t="0" aria-pressed="false">בכלל לא</button>
+   <button class="fc" type="button" data-q="y" data-t="1" aria-pressed="false">עד שנה</button>
+   <button class="fc" type="button" data-q="y" data-t="2" aria-pressed="false">יותר משנה</button>
+  </div></div>
+  <p class="me2" id="me2" aria-live="polite"></p>
+  <div class="pv"><header><img src="{{M:omri.webp}}" alt=""><div><b>עומרי · ליווי כושר</b><small>עונה בדרך כלל באותו יום</small></div></header>
+   <div class="chat"><p class="out"><span class="mtx"></span><time>עכשיו</time></p></div></div>
+  <a class="btn go" id="chgo" href="#" target="_blank" rel="noopener">שלח לעומרי בוואטסאפ</a>
+  <p class="small">ההודעה נפתחת בוואטסאפ, ואפשר לשנות אותה לפני ששולחים. באתר לדוגמה היא מגיעה ל-Next Point.</p>
+  <aside class="npn"><svg class="d" viewBox="0 0 60 16" aria-hidden="true"><rect x="8" y="6.3" width="44" height="3.4" fill="#f2ede3"/><circle cx="8" cy="8" r="7" fill="#f2ede3"/><circle cx="52" cy="8" r="7" fill="#e8a33d"/></svg><p><b>למה זה כאן:</b> הדבר הכי קשה למתאמן הוא לכתוב את המשפט הראשון. כשההודעה כבר כתובה, הרבה יותר אנשים שולחים, ואתה יודע מה המטרה שלו עוד לפני שענית. <a class="npl" href="#np">רוצה כזה? ←</a></p></aside>
+ </div>
+</section>
+
+<div class="dlg" id="pop" role="dialog" aria-modal="true" aria-labelledby="popt"><div><span class="lgp"><svg class="d" viewBox="0 0 60 16" aria-hidden="true"><rect x="8" y="6.3" width="44" height="3.4" fill="#f2ede3"/><circle cx="8" cy="8" r="7" fill="#f2ede3"/><circle cx="52" cy="8" r="7" fill="#e8a33d"/></svg>Next Point</span><p id="popt">ראית איך ההודעה נכתבה לבד? באתר שלך היא תגיע ישר אליך, ממתאמנים אמיתיים.</p><a id="popgo" href="https://ig.me/m/nextpoint.glazer2" target="_blank" rel="noopener">תבנה לי פתיחה בחינם</a><button type="button" id="popc">לא עכשיו</button></div></div>
+
+<section class="np" id="np" aria-labelledby="np-t">
+ <div class="in">
+  <span class="lg"><svg viewBox="0 0 60 16" aria-hidden="true"><rect x="8" y="6.3" width="44" height="3.4" fill="#f2f2ee"/><circle cx="8" cy="8" r="7" fill="#f2f2ee"/><circle cx="52" cy="8" r="7" fill="#c8f03c"/></svg>Next Point</span>
+  <p class="k" id="npk">אתה מאמן כושר?</p>
+  <h2 id="np-t">עכשיו תדמיין את זה עם המתאמנים שלך.<span class="g">נכנסים לראות תוצאות. יוצאים עם הודעה אליך.</span></h2>
+  <p class="lead">שלח לי הודעה, <b>ואבנה לך את הפתיחה של האתר מהחומר שלך תוך 48 שעות.</b> המסך הראשון של האתר שלך, בנוי מהסרטונים והתוצאות שלך, כדי לראות איך זה נראה לפני שמחליטים. בחינם. אם תאהב, נמשיך משם.</p>
+  <a class="go" id="npgo" href="https://ig.me/m/nextpoint.glazer2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11 11 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.6-.4z"/></svg>תבנה לי פתיחה בחינם</a>
+  <ul><li>מהסרטונים והתוצאות שלך</li><li>המסך הראשון, לבדיקה בטלפון</li><li>תוך 48 שעות</li><li>בלי תשלום ובלי התחייבות</li></ul>
+  <p class="fine">האתר הזה הוא דוגמה שבנה Next Point. עומרי לא קיים, הסרטונים והתמונות להמחשה מ-Pexels, וההודעות והמספרים לדוגמה. הגלילה, הסאונד והשאלון שבונה הודעה עובדים באמת.</p>
+ </div>
+</section>
+
+<div class="fl" id="fl"><a class="npb" id="npbar" href="https://ig.me/m/nextpoint.glazer2" target="_blank" rel="noopener"><svg class="d" viewBox="0 0 60 16" aria-hidden="true"><rect x="8" y="6.3" width="44" height="3.4" fill="#f2ede3"/><circle cx="8" cy="8" r="7" fill="#f2ede3"/><circle cx="52" cy="8" r="7" fill="#e8a33d"/></svg><span class="npt"><b id="npbt">רוצה אתר כזה לעסק שלך?</b><small>פתיחה בחינם, תוך 48 שעות</small></span><span class="c">לפתיחה ←</span></a></div>
+
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches||matchMedia('(max-height:500px) and (orientation:landscape)').matches;
+if(RM)document.documentElement.classList.add('rm');
+// ריל הפתיחה: מתנגן רק כשהוא על המסך
+const hv=document.getElementById('hv');
+if(RM){hv.removeAttribute('autoplay');hv.pause()}
+else if('IntersectionObserver' in window){const hio=new IntersectionObserver(e=>{e[0].isIntersecting?hv.play().catch(()=>{}):hv.pause()},{threshold:.2});hio.observe(hv)}
+// ה-VSL: מתחיל קטן מתחת לכותרת, והגלילה מגדילה אותו למסך מלא
+const sc=document.getElementById('vsl'),rf=document.getElementById('rf'),cp=document.getElementById('sc'),v=document.getElementById('v'),m=document.getElementById('m');
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=t=>1-Math.pow(1-t,3);
+let full=false,userSet=false,inView=false;
+function f(){
+ const vh=innerHeight,r=sc.getBoundingClientRect(),p=RM?1:cl(-r.top/(sc.offsetHeight-vh));
+ inView=r.top<vh*.6&&r.bottom>vh*.4;
+ if(!RM){
+  const H=rf.offsetHeight,g=ease(cl(p/.5)),s0=.56,s=s0+(1-s0)*g,t0=Math.max(vh*.5,cp.offsetTop+cp.offsetHeight+40),ty=t0+((vh-H)/2-t0)*g,rr=24*(1-g)/s;
+  rf.style.transform=`translateY(${ty}px) scale(${s})`;rf.style.borderRadius=rr+'px';
+  const c=cl(p/.3);cp.style.opacity=1-c;cp.style.transform=`translateY(${-70*c}px)`;
+ }
+ const nf=p>.48;if(nf&&!full&&!RM){v.currentTime=0;v.play().catch(()=>{})}full=nf;
+ const vis=r.top<vh&&r.bottom>0;
+ m.classList.toggle('show',vis);
+ if(!vis&&!v.paused)v.pause();else if(vis&&v.paused&&!RM)v.play().catch(()=>{});
+}
+function snd(on){v.muted=!on;m.classList.toggle('on',on);m.setAttribute('aria-pressed',on)}
+addEventListener('scroll',f,{passive:true});addEventListener('resize',f);addEventListener('load',f);document.fonts&&document.fonts.ready.then(f);f();
+m.onclick=e=>{e.stopPropagation();userSet=true;const on=v.muted;snd(on);if(on){v.currentTime=0;v.play().catch(()=>{snd(false);v.play().catch(()=>{})})}};
+// סאונד בנגיעה הראשונה בזמן שה-VSL על המסך: רק בנגיעה אמיתית (לא בגלילה). אם הדפדפן חסם, חוזרים לשקט
+function unlock(e){
+ if(userSet||!inView||(e.target.closest&&e.target.closest('.sb,a,button')))return;
+ if(navigator.userActivation&&!navigator.userActivation.isActive)return;
+ userSet=true;snd(true);
+ const pr=v.play();if(pr)pr.catch(()=>{userSet=false;snd(false);v.play().catch(()=>{})});
+}
+['click','pointerup','touchend','keydown'].forEach(t=>addEventListener(t,unlock,{passive:true}));
+
+// השאלון: כל בחירה כותבת מחדש את השורה האישית ואת ההודעה
+let NM='';try{NM=(new URLSearchParams(location.search).get('n')||'').replace(/[^\u0590-\u05FFa-zA-Z ]/g,'').trim().slice(0,18)}catch(e){}
+if(NM){document.getElementById('demo').textContent=NM+', ככה האתר שלך יכול להיראות';document.getElementById('npk').textContent=NM+', אתה מאמן כושר?';document.getElementById('npbt').textContent=NM+', רוצה אתר כזה?';document.getElementById('popt').textContent=NM+', ראית איך ההודעה נכתבה לבד? באתר שלך היא תגיע ישר אליך, ממתאמנים אמיתיים.'}
+const NP_NUM='{{NP_WA}}',hi=()=>NM?'היי אופיר, זה '+NM+'. ':'היי אופיר, ';
+const wa=t=>/^\d{11,13}$/.test(NP_NUM)?'https://wa.me/'+NP_NUM+'?text='+encodeURIComponent(t):'https://ig.me/m/nextpoint.glazer2';
+const fb=document.querySelector('[data-fb]'),st={g:'',y:''},mtx=fb.querySelector('.mtx'),me2=document.getElementById('me2');
+const YT=['אני עוד לא מתאמן','אני מתאמן פחות משנה','אני מתאמן יותר משנה'];
+const line=()=>{const g=st.g,y=st.y;if(y==='')return '';
+ if(y==='0')return 'מתחיל מאפס? זה הכי טוב. אין הרגלים רעים לשבור, ובונים הכול נכון מהיום הראשון.';
+ if(g==='לא בטוח')return 'לא בטוח מה המטרה? נחליט יחד בשיחה, לפי מה שאתה רואה היום במראה.';
+ if(y==='2')return 'יותר משנה ולא רואה את זה במראה? זה בדיוק המקום שבו אני הייתי.';
+ if(g==='חיטוב')return 'שנה ראשונה וכבר רוצה חיטוב? נשמור על הכוח בדרך, כדי שלא תאבד את מה שבנית.';
+ if(g==='מסה')return 'בשנה הראשונה הגוף מגיב הכי מהר. זה הזמן לעלות במסה, בלי בטן.';return ''};
+const text=()=>{let t='היי עומרי, הגעתי מהאתר.';if(st.g&&st.g!=='לא בטוח')t+=' המטרה שלי: '+st.g+'.';if(st.g==='לא בטוח')t+=' עוד לא בטוח מה המטרה.';if(st.y!=='')t+=' '+YT[+st.y]+'.';return t+' אשמח לבדוק אם הליווי מתאים לי.'};
+const upd=()=>{mtx.textContent=text();me2.textContent=line()};
+fb.querySelectorAll('.fc').forEach(b=>b.onclick=()=>{fb.querySelectorAll('.fc[data-q='+b.dataset.q+']').forEach(x=>x.setAttribute('aria-pressed',x===b));st[b.dataset.q]=b.dataset.t;upd();maybePop()});
+upd();
+const chgo=document.getElementById('chgo');
+chgo.onclick=()=>{chgo.href=wa(hi()+'ניסיתי את השאלון באתר של עומרי. ככה נראית הודעה שמתאמן היה שולח לי: "'+text()+'" אשמח שתבנה לי פתיחה מהחומר שלי.')};
+const npU=wa(hi()+'ראיתי את האתר לדוגמה של עומרי. אשמח שתבנה לי פתיחה מהחומר שלי.');['popgo','npgo','npbar'].forEach(i=>document.getElementById(i).href=npU);
+// הפס הקבוע: מופיע אחרי הפתיחה, ונעלם כשה-VSL, השאלון או הסיום על המסך (כדי לא לכסות אותם)
+{const fl=document.getElementById('fl'),on={};const sh=()=>fl.classList.toggle('show',scrollY>innerHeight*.8);addEventListener('scroll',sh,{passive:true});sh();
+ if('IntersectionObserver' in window){const fio=new IntersectionObserver(es=>{es.forEach(e=>on[e.target.id]=e.isIntersecting);fl.classList.toggle('hide',!!(on.vsl||on.check||on.np))},{threshold:0});['vsl','check','np'].forEach(i=>fio.observe(document.getElementById(i)))}}
+// חלון חד-פעמי, 2.2 שניות אחרי ששתי השאלות נענו
+const pop=document.getElementById('pop');let popped=false;try{popped=sessionStorage.getItem('npPopO')==='1'}catch(e){}
+function maybePop(){if(popped||st.g===''||st.y==='')return;popped=true;try{sessionStorage.setItem('npPopO','1')}catch(e){}setTimeout(()=>pop.classList.add('open'),2200)}
+document.getElementById('popc').onclick=()=>pop.classList.remove('open');pop.onclick=e=>{if(e.target===pop)pop.classList.remove('open')};
+// כפתורי "בדיקת התאמה" ו"רוצה כזה?" גוללים בעדינות
+document.querySelectorAll('a[href="#check"],a.npl').forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:RM?'auto':'smooth'})});
+// ההודעות נכנסות כשמגיעים אליהן
+if('IntersectionObserver' in window){const mio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');mio.unobserve(e.target)}}),{threshold:.3});document.querySelectorAll('.msg').forEach((x,i)=>{x.style.transitionDelay=(i%2)*.12+'s';mio.observe(x)})}else document.querySelectorAll('.msg').forEach(x=>x.classList.add('in'));
+}
+</script>
+</body>
+</html>
