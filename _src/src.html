@@ -6,7 +6,9 @@
 <title>עומרי · ליווי כושר ותזונה אונליין</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="מסה בלי בטן, וחיטוב בלי לאבד כוח. ליווי אונליין לגברים שמתאמנים קבוע ולא רואים את זה במראה.">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');
+// כניסה לפתיחה: רק בכניסה הראשונה בטאב הזה, ולא בהפחתת תנועה
+try{if(!sessionStorage.getItem('omIntro')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('intro');sessionStorage.setItem('omIntro','1')}}catch(e){}</script>
 <style>
 @font-face{font-family:Heebo;src:url({{F:h4}}) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:Heebo;src:url({{F:h7}}) format('woff2');font-weight:700;font-display:swap}
@@ -44,6 +46,20 @@ h1 .g{display:block;font-size:.68em;line-height:1;color:var(--mute);margin-top:.
  .hero>.copy{max-width:560px}
  .vtag{bottom:var(--s3)}
 }
+
+/* ===== כניסה לפתיחה (1.2 שניות): הריל עולה מהשחור, הפס האדום נמשך מימין לשמאל, והשורות עולות אחת אחרי השנייה ===== */
+.hl{background-repeat:no-repeat;background-position:100% 0;background-size:100% 100%}
+.intro .hero video,.intro .hero .po{animation:inV .6s ease-out both}
+.intro .hero h1 .hl{animation:inU .5s cubic-bezier(.2,.7,.2,1) .05s both,inM .45s cubic-bezier(.6,0,.2,1) .4s both}
+.intro .hero h1 .g{animation:inU .5s cubic-bezier(.2,.7,.2,1) .3s both}
+.intro .hero .lead{animation:inU .5s cubic-bezier(.2,.7,.2,1) .45s both}
+.intro .hero .btn{animation:inU .5s cubic-bezier(.2,.7,.2,1) .6s both}
+.intro .hero .mark,.intro .hero .demo,.intro .hero .vtag{animation:inV .5s ease-out .5s both}
+.hero h1 .hl{display:inline-block}
+@keyframes inV{from{opacity:0}}
+@keyframes inU{from{opacity:0;transform:translateY(24px)}}
+@keyframes inM{from{background-size:0% 100%}}
+.skip .hero *{animation:none!important}
 
 /* ===== 2. ה-VSL: גלילה מגדילה אותו למסך מלא (כמו הריל של נדב) ===== */
 .scene{position:relative;height:290vh;height:290svh}
@@ -360,6 +376,8 @@ h2 .g{display:block;font-size:.68em;line-height:1.05;color:var(--mute);margin-to
 {
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches||matchMedia('(max-height:500px) and (orientation:landscape)').matches;
 if(RM)document.documentElement.classList.add('rm');
+// נגיעה או גלילה מדלגת על הכניסה
+if(document.documentElement.classList.contains('intro')){const sk=()=>{document.documentElement.classList.add('skip');['pointerdown','wheel','touchstart','keydown'].forEach(t=>removeEventListener(t,sk))};['pointerdown','wheel','touchstart','keydown'].forEach(t=>addEventListener(t,sk,{passive:true,once:true}))}
 // ריל הפתיחה: מתנגן רק כשהוא על המסך
 const hv=document.getElementById('hv');
 if(RM){hv.removeAttribute('autoplay');hv.pause()}
