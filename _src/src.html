@@ -8,7 +8,7 @@
 <meta name="description" content="מסה בלי בטן, וחיטוב בלי לאבד כוח. ליווי אונליין לגברים שמתאמנים קבוע ולא רואים את זה במראה.">
 <script>document.documentElement.classList.add('js');
 // כניסה לפתיחה: רק בכניסה הראשונה בטאב הזה, ולא בהפחתת תנועה
-// ובכניסה הראשונה: קודם אנימציית Next Point (2.5 שניות), ואחריה הכניסה של עומרי
+// ובכניסה הראשונה: קודם אנימציית Next Point (3 שניות), ואחריה הכניסה של עומרי
 try{if(!sessionStorage.getItem('omIntro')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('npi');sessionStorage.setItem('omIntro','1')}}catch(e){}</script>
 <style>
 @font-face{font-family:Heebo;src:url({{F:h4}}) format('woff2');font-weight:400;font-display:swap}
@@ -64,18 +64,19 @@ h1 .g{display:block;font-size:.68em;line-height:1;color:var(--mute);margin-top:.
 .skip .hero *{animation:none!important}
 /* ===== 0. אנימציית Next Point: רק בכניסה הראשונה, נגיעה או גלילה מדלגת ===== */
 .npio{display:none}
-.npi .npio{display:flex;position:fixed;inset:0;z-index:9999;align-items:center;padding:0 28px;background:#0b0909;animation:npiOut .6s cubic-bezier(.7,0,.2,1) 2.6s forwards}
+.npi .npio{display:flex;position:fixed;inset:0;z-index:9999;align-items:center;padding:0 28px;background:#0b0909;animation:npiOut .6s cubic-bezier(.7,0,.2,1) 3.1s forwards}
 .npi.npx .npio{animation:npiOut .35s cubic-bezier(.7,0,.2,1) forwards}
 @keyframes npiOut{to{transform:translateY(-100%)}}
 @keyframes npiL{from{transform:scaleX(0)}}
 .npii{width:100%;max-width:560px;margin:0 auto;color:#f4efe9}
 .npia{font:400 clamp(64px,20vw,120px)/.9 Kar;animation:inU .5s cubic-bezier(.2,.7,.2,1) .1s both}
-.npib{margin-top:14px;font:400 clamp(40px,11.5vw,72px)/1 Kar;animation:inU .55s cubic-bezier(.2,.7,.2,1) .55s both}
+.npib{margin-top:14px;font:400 clamp(36px,10.4vw,66px)/1.02 Kar;animation:inU .55s cubic-bezier(.2,.7,.2,1) .55s both}
+.npib2{margin-top:6px;animation-delay:1.15s}
 .npib em{font-style:normal;color:var(--amb)}
-.npim{display:flex;align-items:center;gap:12px;margin-top:34px;font:700 18px Heebo;color:var(--amb);animation:inV .35s ease-out 1.2s both}
+.npim{display:flex;align-items:center;gap:12px;margin-top:34px;font:700 18px Heebo;color:var(--amb);animation:inV .35s ease-out 1.75s both}
 .npim svg{width:60px;height:16px;flex:none}
-.npir{transform-box:fill-box;transform-origin:left;animation:npiL .5s cubic-bezier(.6,0,.2,1) 1.3s both}
-.npic{animation:inV .2s ease-out 1.75s both}
+.npir{transform-box:fill-box;transform-origin:left;animation:npiL .5s cubic-bezier(.6,0,.2,1) 1.85s both}
+.npic{animation:inV .2s ease-out 2.3s both}
 
 /* ===== 2. ה-VSL: גלילה מגדילה אותו למסך מלא (כמו הריל של נדב) ===== */
 .scene{position:relative;height:210vh;height:210svh}
@@ -283,7 +284,8 @@ h2 .g{display:block;font-size:.68em;line-height:1.05;color:var(--mute);margin-to
 <body>
 <div class="npio" id="npio" aria-hidden="true"><div class="npii">
  <p class="npia" id="npia">מאמן כושר?</p>
- <p class="npib">ככה נראה אתר<br>שמביא לך <em>מתאמנים.</em></p>
+ <p class="npib">העוקבים רואים אותך בריל.</p>
+ <p class="npib npib2">האתר הופך אותם ל<em>מתאמנים.</em></p>
  <div class="npim"><svg viewBox="0 0 60 16"><rect class="npir" x="8" y="6.3" width="44" height="3.4" fill="#c9b79a"/><circle cx="8" cy="8" r="7" fill="#c9b79a"/><circle class="npic" cx="52" cy="8" r="7" fill="#e8a33d"/></svg>Next Point</div>
 </div></div>
 <script>(function(){var d=document.documentElement;
@@ -295,7 +297,7 @@ var o=document.getElementById('npio'),done=false,ev=['pointerdown','wheel','touc
 function end(){if(done)return;done=true;ev.forEach(function(t){removeEventListener(t,x)});d.classList.remove('npi','npx');window.heroGo()}
 function x(){d.classList.add('npx');setTimeout(end,360)}
 ev.forEach(function(t){addEventListener(t,x,{passive:true})});
-o.addEventListener('animationend',function(e){if(e.target===o)end()});setTimeout(end,3600)})();</script>
+o.addEventListener('animationend',function(e){if(e.target===o)end()});setTimeout(end,4100)})();</script>
 <section class="hero" id="top">
  <img class="po" src="{{M:hpo.webp}}" alt="">
  <video id="hv" autoplay muted loop playsinline preload="auto" poster="{{M:hpo.webp}}" aria-hidden="true"><source src="{{M:reel.mp4}}" type="video/mp4"></video>

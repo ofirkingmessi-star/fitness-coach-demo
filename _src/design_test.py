@@ -16,6 +16,8 @@ JS = r"""() => {
 }"""
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width': 390, 'height': 844})
+    # אתר עומרי: אנימציית הפתיחה מכסה את כל המסך ומסתירה את הפתיחה. בודקים את הפתיחה עצמה, כמו בכניסה שנייה
+    pg.add_init_script("try{sessionStorage.setItem('omIntro','1')}catch(e){}")
     pg.goto(pathlib.Path(sys.argv[1]).resolve().as_uri()); pg.wait_for_timeout(600)
     pg.evaluate("document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'))")
     r = pg.evaluate(JS); b.close()
